@@ -1,0 +1,63 @@
+data_cfg:
+  dataset_name: pbmc12k
+  data_path: data_zoo/Used_data/filtered_ms_adata.h5ad
+  root_path: data_zoo/Used_data
+  num_workers: 1
+  split_field: "split"
+  spilt_name: ["train", "test", "vaild"]
+  label_fields: ["celltype"]
+  covariate_fields: 
+  ensembl_auto_conversion: True
+  hvg: 3000
+  test_dataset_name: pbmc12k
+
+model_cfg:
+  model: Nicheformer
+  tasks: "clustering"
+  hf_dir: data_zoo/nicheformer-main/0ba4ba162f9ad3d6c8b713761954c31be2fa69ed
+  technology_mean_path: data_zoo/nicheformer-main/data/model_means/dissociated_mean_script.npy
+  specie_token: 5  # [SPECIES_human] default
+  assay_token: 15  # [TECH_10x_3_tp] default
+  modality_token: 3  # [MODALITY_dissociated] default
+
+trainer_cfg:
+  enable_float16: true
+  with_test: false
+  fix_BN: false
+  log_iter: 100
+  restore_ckpt_strict: true
+  optimizer_reset: false
+  scheduler_reset: false
+  restore_hint: 0
+  save_iter: 2000
+  save_name: tmp
+  sync_BN: false
+  total_iter: 80000
+  sampler:
+    batch_shuffle: false
+    batch_size:
+      - 8
+      - 16
+    frames_num_fixed: 30
+    frames_num_max: 50
+    frames_num_min: 25
+    sample_type: fixed_unordered
+    type: TripletSampler
+  transform:
+    - type: BaseSilCuttingTransform
+
+evaluator_cfg:
+  enable_float16: false
+  restore_ckpt_strict: true
+  restore_hint: 80000
+  save_name: tmp
+  eval_func: evaluate_indoor_dataset
+  sampler:
+    batch_size: 4
+    sample_type: all_ordered
+    type: InferenceSampler
+  transform:
+    - type: BaseSilCuttingTransform
+  metric: euc # cos
+  cross_view_gallery: false
+

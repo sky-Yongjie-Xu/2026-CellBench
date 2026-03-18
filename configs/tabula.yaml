@@ -1,0 +1,50 @@
+data_cfg:
+  dataset_name: pbmc12k
+  data_path: data_zoo/adata.h5
+  root_path: data_zoo/Used_data
+  num_workers: 1
+  split_field: "split"
+  spilt_name: ["train", "vaild", "test", "all"]
+  label_fields: ["celltype"]
+  covariate_fields: 
+  ensembl_auto_conversion: True
+  hvg: 3000
+  test_dataset_name: pbmc12k
+  batch_size: 32
+
+model_cfg:
+  model: Tabula
+  tasks: "annotation"  # 可选: embedding_extraction, clustering, correction, annotation, reconstruction, perturbation
+  ckpt_path: data_zoo/tabula-main/tabulapth/pancreas.pth  # 预训练模型路径
+  vocab_file: data_zoo/tabula-main/resource/vocab.json  # vocab 文件路径
+  config_file: data_zoo/tabula-main/resource/finetune_framework_annotation.yaml  # Tabula 配置文件
+  pretrained_backbone: "FlashAttention"  # 可选: "FastFormer" 或 "FlashAttention"，默认使用 FastFormer
+  n_bins: 51  # binning 的数量
+  in_feature: 1200  # 输入特征长度（基因数量）
+
+trainer_cfg:
+  enable_float16: true
+  with_test: false
+  fix_BN: false
+  log_iter: 100
+  restore_ckpt_strict: true
+  optimizer_reset: false
+  scheduler_reset: false
+  restore_hint: 0
+  save_iter: 2000
+  save_name: tmp
+  sync_BN: false
+  total_iter: 80000
+  sampler:
+    batch_shuffle: false
+    batch_size:
+      - 8
+      - 16
+    frames_num_fixed: 30
+    frames_num_max: 50
+    frames_num_min: 25
+    sample_type: fixed_unordered
+    type: TripletSampler
+  transform:
+    - type: BaseSilCuttingTransform
+

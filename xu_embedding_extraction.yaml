@@ -1,0 +1,34 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: xyj_bench_embedding_extraction
+name: sweep_bench_embedding_extraction
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  dataset_name:
+    # values: [pbmc12k, hPancreas, cortex, ms, liver, Zheng68k, lung, covid, immune, adamson, norman, replogleK562, replogleRPE1, rgc, celegan, uc_epi, uc_imm]
+    values: [rgc, celegan, uc_epi, uc_imm]
+  task:
+    values: [embedding_extraction]
+  cfgs:
+    values: [
+      ./configs/pca.yaml,
+      ./configs/umap.yaml,
+      ./configs/scvi.yaml,
+      ./configs/geneformer.yaml,
+      ./configs/langcell.yaml,
+      ./configs/scfoundation.yaml,
+      ./configs/cellplm.yaml,
+      ./configs/scgpt.yaml,
+      ./configs/scmulan.yaml,
+    ]
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - ${args} 

@@ -1,0 +1,36 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: xyj_bench_clustering_final_update
+name: sweep_bench_clustering
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  dataset_name:
+    values: [pbmc12k, hPancreas, cortex, ms, liver, Zheng68k, lung, covid, immune]
+    # values: [pbmc12k]
+  task:
+    values: [clustering]
+  cfgs:
+    values: [
+      # ./configs/pca.yaml,
+      # ./configs/umap.yaml,
+      # ./configs/scvi.yaml,
+      # ./configs/geneformer.yaml,
+      # ./configs/langcell.yaml,
+      # ./configs/scfoundation.yaml,
+      # ./configs/cellfm.yaml,
+      # ./configs/cellplm.yaml,
+      # ./configs/scgpt.yaml,
+      # ./configs/scmulan.yaml,
+      ./configs/nicheformer.yaml,
+    ]
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - ${args} 

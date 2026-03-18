@@ -1,0 +1,27 @@
+data_cfg:
+  dataset_name: pbmc12k
+  data_path: data_zoo/Used_data/filtered_ms_adata.h5ad
+  root_path: data_zoo/Used_data
+  num_workers: 1
+  label_fields: ["cell_type"]
+  output_directory: "/root/commusim/benchmark/bio/out"
+  output_prefix: MS
+  cell_state_dict:
+    state_key: celltype
+    states: all
+  rare_threshold: 0
+  max_ncells: 
+  max_ncells_per_class:
+  gene_class_dict:
+  training_args:
+  freeze_layers:
+  hvg: 3000
+  test_dataset_name: pbmc12k
+
+model_cfg:
+  model: LangCell
+  tasks: "cluster"
+  pretrain_prefix: 20230926_85M
+  model_type: GeneClassifier
+  out_dim: 18
+  ckpt: data_zoo/LangCell/ckpt

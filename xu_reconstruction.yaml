@@ -1,0 +1,46 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: xyj_bench_reconstruction_adapter_finetuning_final_update_update_hvg_top400_gene
+name: sweep_bench_reconstruction_adapter_finetuning
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  dataset_name:
+    values: [pbmc12k, hPancreas, cortex, ms, liver, Zheng68k, lung, covid, immune]
+    # values: [pbmc12k, hPancreas, cortex, ms, liver, Zheng68k]
+    # values: [immune]
+  seed:
+    values: [41, 42, 43, 44, 45]
+    # values: [44, 45]
+  topk:
+    values: [100, 300, 500, 700, 900]
+    # values: [100]
+  task:
+    values: [reconstruction]
+  phase:
+    values: [adapter_finetuning]
+  cfgs:
+    values: [
+      # ./configs/pca.yaml,
+      # ./configs/umap.yaml,
+      # ./configs/scvi.yaml,
+      # ./configs/geneformer.yaml,
+      # ./configs/langcell.yaml,
+      # ./configs/scfoundation.yaml,
+      # ./configs/cellfm.yaml,
+      # ./configs/cellplm.yaml,
+      # ./configs/scgpt.yaml,
+      # ./configs/scmulan.yaml,
+      ./configs/nicheformer.yaml,
+    ]
+
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - ${args} 

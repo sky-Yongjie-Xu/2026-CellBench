@@ -1,0 +1,45 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: xyj_bench_perturbation_adapter_finetuning_final_update_vcc
+name: sweep_bench_perturbation_adapter_finetuning
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  dataset_name:
+    # values: [adamson, norman, replogleK562, replogleRPE1]
+    values: [adamson, norman]
+  seed:
+    values: [41, 42, 43, 44, 45]
+    # values: [44]
+  topk:
+    values: [1, 3, 5, 7, 9]
+    # values: [3]
+  task:
+    values: [perturbation]
+  phase:
+    values: [adapter_finetuning]
+  cfgs:
+    values: [
+      # ./configs/pca.yaml,
+      # ./configs/umap.yaml,
+      # ./configs/scvi.yaml,
+      # ./configs/geneformer.yaml,
+      # ./configs/langcell.yaml,
+      # ./configs/scfoundation.yaml,
+      # ./configs/cellfm.yaml,
+      # ./configs/cellplm.yaml,
+      # ./configs/scgpt.yaml,
+      # ./configs/scmulan.yaml,
+      ./configs/nicheformer.yaml,
+    ]
+
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - ${args} 

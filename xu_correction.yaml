@@ -1,0 +1,36 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: xyj_bench_batch_correction
+name: sweep_bench_batch_correction
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  dataset_name:
+    # values: [uc_epi, uc_imm, rgc, celegan]
+    values: [uc_epi, uc_imm]
+  task:
+    values: [correction]
+  cfgs:
+    values: [
+      # ./configs/pca.yaml,
+      # ./configs/umap.yaml,
+      # ./configs/scvi.yaml,
+      # ./configs/geneformer.yaml,
+      # ./configs/langcell.yaml,
+      # ./configs/scfoundation.yaml,
+      # ./configs/cellfm.yaml,
+      # ./configs/cellplm.yaml,
+      # ./configs/scgpt.yaml,
+      # ./configs/scmulan.yaml,
+      ./configs/nicheformer.yaml,
+    ]
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - ${args} 

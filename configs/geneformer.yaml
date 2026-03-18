@@ -1,0 +1,27 @@
+data_cfg:
+  dataset_name: pbmc12k
+  data_path: data_zoo/Used_data/filtered_ms_adata.h5ad
+  root_path: data_zoo/Used_data
+  num_workers: 1
+  label_fields: ["celltype"]
+  output_directory: "/root/commusim/benchmark/bio/out"
+  output_prefix: "MS_adata"
+  cell_state_dict:
+    state_key: celltype
+    states: all
+  rare_threshold: 0
+  max_ncells: 
+  max_ncells_per_class:
+  gene_class_dict:
+  training_args:
+  freeze_layers:
+  hvg: 3000
+  test_dataset_name: pbmc12k
+
+model_cfg:
+  model: Geneformer
+  tasks: "cluster"
+  pretrain_prefix: 20230926_85M
+  model_type: Pretrained
+  out_dim: 18
+  pretrain_directory: data_zoo/Geneformer/ckpt/gf-12L-30M-i2048
